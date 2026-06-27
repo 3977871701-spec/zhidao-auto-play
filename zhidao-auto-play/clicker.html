@@ -1,0 +1,827 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>智能连点器</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+            background: linear-gradient(135deg, #0f0f23 0%, #1a1a3e 50%, #0d0d1a 100%);
+            min-height: 100vh;
+            color: #e0e0e0;
+            overflow: hidden;
+        }
+
+        .container {
+            display: flex;
+            height: 100vh;
+        }
+
+        /* 左侧控制面板 */
+        .control-panel {
+            width: 340px;
+            background: rgba(20, 20, 40, 0.95);
+            backdrop-filter: blur(20px);
+            border-right: 1px solid rgba(99, 102, 241, 0.3);
+            padding: 30px 25px;
+            display: flex;
+            flex-direction: column;
+            gap: 24px;
+            z-index: 100;
+            box-shadow: 4px 0 30px rgba(0, 0, 0, 0.3);
+        }
+
+        .panel-title {
+            text-align: center;
+            margin-bottom: 10px;
+        }
+
+        .panel-title h1 {
+            font-size: 24px;
+            font-weight: 700;
+            background: linear-gradient(135deg, #818cf8, #c084fc);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 6px;
+        }
+
+        .panel-title p {
+            font-size: 13px;
+            color: #888;
+        }
+
+        /* 设置卡片 */
+        .setting-card {
+            background: rgba(30, 30, 60, 0.6);
+            border: 1px solid rgba(99, 102, 241, 0.2);
+            border-radius: 16px;
+            padding: 20px;
+            transition: all 0.3s ease;
+        }
+
+        .setting-card:hover {
+            border-color: rgba(99, 102, 241, 0.4);
+            box-shadow: 0 0 20px rgba(99, 102, 241, 0.15);
+        }
+
+        .setting-label {
+            font-size: 13px;
+            color: #a0a0c0;
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .setting-label .icon {
+            font-size: 16px;
+        }
+
+        /* 输入框样式 */
+        .input-group {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        input[type="number"] {
+            flex: 1;
+            background: rgba(15, 15, 35, 0.8);
+            border: 1px solid rgba(99, 102, 241, 0.3);
+            border-radius: 10px;
+            padding: 12px 16px;
+            font-size: 18px;
+            color: #fff;
+            outline: none;
+            transition: all 0.3s ease;
+        }
+
+        input[type="number"]:focus {
+            border-color: #6366f1;
+            box-shadow: 0 0 15px rgba(99, 102, 241, 0.3);
+        }
+
+        .input-suffix {
+            color: #888;
+            font-size: 14px;
+        }
+
+        /* 快捷时间按钮 */
+        .quick-times {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+            margin-top: 10px;
+        }
+
+        .quick-btn {
+            background: rgba(99, 102, 241, 0.2);
+            border: 1px solid rgba(99, 102, 241, 0.3);
+            color: #a5b4fc;
+            padding: 6px 12px;
+            border-radius: 8px;
+            font-size: 12px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        .quick-btn:hover {
+            background: rgba(99, 102, 241, 0.4);
+            transform: translateY(-1px);
+        }
+
+        /* 点击次数 */
+        .click-count-display {
+            text-align: center;
+            padding: 15px;
+            background: rgba(15, 15, 35, 0.8);
+            border-radius: 12px;
+            border: 1px solid rgba(99, 102, 241, 0.2);
+        }
+
+        .click-count {
+            font-size: 48px;
+            font-weight: 800;
+            background: linear-gradient(135deg, #f472b6, #818cf8);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            line-height: 1;
+        }
+
+        .click-label {
+            font-size: 12px;
+            color: #888;
+            margin-top: 5px;
+        }
+
+        /* 控制按钮 */
+        .control-btn {
+            width: 100%;
+            padding: 16px;
+            border-radius: 12px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            border: none;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+        }
+
+        .btn-start {
+            background: linear-gradient(135deg, #10b981, #059669);
+            color: white;
+            box-shadow: 0 4px 15px rgba(16, 185, 129, 0.4);
+        }
+
+        .btn-start:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 25px rgba(16, 185, 129, 0.5);
+        }
+
+        .btn-stop {
+            background: linear-gradient(135deg, #ef4444, #dc2626);
+            color: white;
+            box-shadow: 0 4px 15px rgba(239, 68, 68, 0.4);
+        }
+
+        .btn-stop:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 25px rgba(239, 68, 68, 0.5);
+        }
+
+        .btn-start:disabled, .btn-stop:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        /* 选择区域按钮 */
+        .btn-select {
+            background: linear-gradient(135deg, #6366f1, #4f46e5);
+            color: white;
+            box-shadow: 0 4px 15px rgba(99, 102, 241, 0.4);
+        }
+
+        .btn-select:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 25px rgba(99, 102, 241, 0.5);
+        }
+
+        .btn-select.active {
+            animation: pulse 1.5s infinite;
+            background: linear-gradient(135deg, #f59e0b, #d97706);
+        }
+
+        @keyframes pulse {
+            0%, 100% { box-shadow: 0 4px 15px rgba(245, 158, 11, 0.4); }
+            50% { box-shadow: 0 4px 30px rgba(245, 158, 11, 0.7); }
+        }
+
+        /* 区域信息 */
+        .area-info {
+            background: rgba(15, 15, 35, 0.8);
+            border-radius: 12px;
+            padding: 15px;
+            border: 1px solid rgba(99, 102, 241, 0.2);
+        }
+
+        .area-info-row {
+            display: flex;
+            justify-content: space-between;
+            padding: 6px 0;
+            font-size: 13px;
+        }
+
+        .area-info-row .label {
+            color: #888;
+        }
+
+        .area-info-row .value {
+            color: #a5b4fc;
+            font-family: monospace;
+        }
+
+        /* 右侧预览区 */
+        .preview-area {
+            flex: 1;
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .preview-placeholder {
+            text-align: center;
+            color: #666;
+        }
+
+        .preview-placeholder .icon {
+            font-size: 80px;
+            margin-bottom: 20px;
+            opacity: 0.3;
+        }
+
+        .preview-placeholder h2 {
+            font-size: 20px;
+            margin-bottom: 10px;
+            color: #888;
+        }
+
+        .preview-placeholder p {
+            font-size: 14px;
+        }
+
+        /* 选择模式遮罩 */
+        .selection-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0, 0, 0, 0.85);
+            z-index: 1000;
+            cursor: crosshair;
+        }
+
+        .selection-hint {
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            background: rgba(99, 102, 241, 0.95);
+            color: white;
+            padding: 20px 40px;
+            border-radius: 16px;
+            font-size: 18px;
+            text-align: center;
+            pointer-events: none;
+            animation: fadeIn 0.3s ease;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translate(-50%, -50%) scale(0.9); }
+            to { opacity: 1; transform: translate(-50%, -50%) scale(1); }
+        }
+
+        .selection-rect {
+            position: fixed;
+            border: 2px dashed #6366f1;
+            background: rgba(99, 102, 241, 0.2);
+            pointer-events: none;
+            z-index: 1001;
+        }
+
+        .preview-area.has-selection .preview-placeholder {
+            display: none;
+        }
+
+        .preview-area .preview-image {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+            border-radius: 0;
+        }
+
+        /* 点击动画效果 */
+        .click-effect {
+            position: fixed;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: radial-gradient(circle, rgba(239, 68, 68, 0.8) 0%, transparent 70%);
+            pointer-events: none;
+            z-index: 999;
+            animation: clickRipple 0.4s ease-out forwards;
+        }
+
+        @keyframes clickRipple {
+            0% {
+                transform: translate(-50%, -50%) scale(0);
+                opacity: 1;
+            }
+            100% {
+                transform: translate(-50%, -50%) scale(3);
+                opacity: 0;
+            }
+        }
+
+        /* 状态指示器 */
+        .status-indicator {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 12px 16px;
+            background: rgba(15, 15, 35, 0.8);
+            border-radius: 10px;
+            border: 1px solid rgba(99, 102, 241, 0.2);
+        }
+
+        .status-dot {
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            background: #6b7280;
+            transition: all 0.3s ease;
+        }
+
+        .status-dot.ready {
+            background: #10b981;
+            box-shadow: 0 0 10px rgba(16, 185, 129, 0.5);
+        }
+
+        .status-dot.running {
+            background: #ef4444;
+            box-shadow: 0 0 10px rgba(239, 68, 68, 0.5);
+            animation: blink 1s infinite;
+        }
+
+        @keyframes blink {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.5; }
+        }
+
+        .status-text {
+            font-size: 14px;
+            color: #a0a0c0;
+        }
+
+        /* 隐藏状态栏 */
+        .hidden {
+            display: none !important;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- 控制面板 -->
+        <div class="control-panel">
+            <div class="panel-title">
+                <h1>⚡ 智能连点器</h1>
+                <p>精准定位，自动连击</p>
+            </div>
+
+            <!-- 状态 -->
+            <div class="status-indicator">
+                <div class="status-dot" id="statusDot"></div>
+                <span class="status-text" id="statusText">等待选择区域</span>
+            </div>
+
+            <!-- 点击间隔设置 -->
+            <div class="setting-card">
+                <div class="setting-label">
+                    <span class="icon">⏱️</span>
+                    点击间隔时间
+                </div>
+                <div class="input-group">
+                    <input type="number" id="intervalInput" value="500" min="50" max="10000" step="50">
+                    <span class="input-suffix">毫秒</span>
+                </div>
+                <div class="quick-times">
+                    <button class="quick-btn" onclick="setInterval(100)">100ms</button>
+                    <button class="quick-btn" onclick="setInterval(200)">200ms</button>
+                    <button class="quick-btn" onclick="setInterval(500)">500ms</button>
+                    <button class="quick-btn" onclick="setInterval(1000)">1秒</button>
+                    <button class="quick-btn" onclick="setInterval(2000)">2秒</button>
+                </div>
+            </div>
+
+            <!-- 点击次数统计 -->
+            <div class="click-count-display">
+                <div class="click-count" id="clickCount">0</div>
+                <div class="click-label">已点击次数</div>
+            </div>
+
+            <!-- 区域信息 -->
+            <div class="area-info" id="areaInfo">
+                <div class="area-info-row">
+                    <span class="label">位置 X</span>
+                    <span class="value" id="infoX">--</span>
+                </div>
+                <div class="area-info-row">
+                    <span class="label">位置 Y</span>
+                    <span class="value" id="infoY">--</span>
+                </div>
+                <div class="area-info-row">
+                    <span class="label">区域宽度</span>
+                    <span class="value" id="infoW">--</span>
+                </div>
+                <div class="area-info-row">
+                    <span class="label">区域高度</span>
+                    <span class="value" id="infoH">--</span>
+                </div>
+            </div>
+
+            <!-- 按钮组 -->
+            <div style="margin-top: auto; display: flex; flex-direction: column; gap: 12px;">
+                <button class="control-btn btn-select" id="selectBtn" onclick="toggleSelection()">
+                    <span>🎯</span>
+                    <span id="selectBtnText">选择点击区域</span>
+                </button>
+                <button class="control-btn btn-start" id="startBtn" onclick="startClicking()" disabled>
+                    <span>▶️</span>
+                    <span>开始连点</span>
+                </button>
+                <button class="control-btn btn-stop hidden" id="stopBtn" onclick="stopClicking()">
+                    <span>⏹️</span>
+                    <span>停止连点</span>
+                </button>
+                <button class="control-btn" style="background: rgba(100, 100, 120, 0.3); color: #ccc;" onclick="resetAll()">
+                    <span>🔄</span>
+                    <span>重置</span>
+                </button>
+            </div>
+        </div>
+
+        <!-- 预览区 -->
+        <div class="preview-area" id="previewArea">
+            <div class="preview-placeholder" id="previewPlaceholder">
+                <div class="icon">🖱️</div>
+                <h2>选择要点击的区域</h2>
+                <p>点击左侧按钮，然后在屏幕上拖动鼠标框选目标区域</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- 选择模式遮罩 -->
+    <div class="selection-overlay hidden" id="selectionOverlay" onclick="cancelSelection()">
+        <div class="selection-hint" id="selectionHint">
+            🖱️ 在屏幕上拖动鼠标选择区域<br>
+            <small style="opacity: 0.7; font-size: 14px;">点击任意处取消</small>
+        </div>
+    </div>
+    <div class="selection-rect hidden" id="selectionRect"></div>
+
+    <script>
+        // 状态变量
+        let isSelecting = false;
+        let isRunning = false;
+        let selection = null;
+        let clickTimer = null;
+        let clickCount = 0;
+
+        // DOM元素
+        const selectionOverlay = document.getElementById('selectionOverlay');
+        const selectionRect = document.getElementById('selectionRect');
+        const startBtn = document.getElementById('startBtn');
+        const stopBtn = document.getElementById('stopBtn');
+        const selectBtn = document.getElementById('selectBtn');
+        const selectBtnText = document.getElementById('selectBtnText');
+        const intervalInput = document.getElementById('intervalInput');
+        const clickCountEl = document.getElementById('clickCount');
+        const statusDot = document.getElementById('statusDot');
+        const statusText = document.getElementById('statusText');
+        const previewArea = document.getElementById('previewArea');
+
+        // 快捷设置间隔
+        function setInterval(ms) {
+            intervalInput.value = ms;
+        }
+
+        // 切换选择模式
+        function toggleSelection() {
+            if (isSelecting) {
+                cancelSelection();
+            } else {
+                startSelection();
+            }
+        }
+
+        // 开始选择
+        function startSelection() {
+            isSelecting = true;
+            selectionOverlay.classList.remove('hidden');
+            selectBtn.classList.add('active');
+            selectBtnText.textContent = '取消选择';
+
+            let startX, startY;
+
+            selectionOverlay.onmousedown = (e) => {
+                startX = e.clientX;
+                startY = e.clientY;
+
+                selectionRect.style.left = startX + 'px';
+                selectionRect.style.top = startY + 'px';
+                selectionRect.style.width = '0px';
+                selectionRect.style.height = '0px';
+                selectionRect.classList.remove('hidden');
+
+                selectionOverlay.onmousemove = (e) => {
+                    const currentX = e.clientX;
+                    const currentY = e.clientY;
+
+                    const left = Math.min(startX, currentX);
+                    const top = Math.min(startY, currentY);
+                    const width = Math.abs(currentX - startX);
+                    const height = Math.abs(currentY - startY);
+
+                    selectionRect.style.left = left + 'px';
+                    selectionRect.style.top = top + 'px';
+                    selectionRect.style.width = width + 'px';
+                    selectionRect.style.height = height + 'px';
+                };
+
+                selectionOverlay.onmouseup = (e) => {
+                    selectionOverlay.onmousemove = null;
+                    selectionOverlay.onmouseup = null;
+
+                    const endX = e.clientX;
+                    const endY = e.clientY;
+
+                    const left = Math.min(startX, endX);
+                    const top = Math.min(startY, endY);
+                    const width = Math.abs(endX - startX);
+                    const height = Math.abs(endY - startY);
+
+                    if (width > 10 && height > 10) {
+                        selection = { x: left, y: top, width, height };
+                        finishSelection();
+                    } else {
+                        selectionRect.classList.add('hidden');
+                    }
+                };
+            };
+        }
+
+        // 完成选择
+        function finishSelection() {
+            isSelecting = false;
+            selectionOverlay.classList.add('hidden');
+            selectionRect.classList.add('hidden');
+            selectBtn.classList.remove('active');
+            selectBtnText.textContent = '重新选择区域';
+
+            // 更新UI
+            document.getElementById('infoX').textContent = Math.round(selection.x);
+            document.getElementById('infoY').textContent = Math.round(selection.y);
+            document.getElementById('infoW').textContent = Math.round(selection.width);
+            document.getElementById('infoH').textContent = Math.round(selection.height);
+
+            // 绘制预览
+            drawPreview();
+
+            // 启用开始按钮
+            startBtn.disabled = false;
+            updateStatus('ready');
+        }
+
+        // 取消选择
+        function cancelSelection() {
+            isSelecting = false;
+            selectionOverlay.classList.add('hidden');
+            selectionRect.classList.add('hidden');
+            selectBtn.classList.remove('active');
+            selectBtnText.textContent = '选择点击区域';
+            selectionOverlay.onmousedown = null;
+            selectionOverlay.onmousemove = null;
+            selectionOverlay.onmouseup = null;
+        }
+
+        // 绘制预览
+        function drawPreview() {
+            previewArea.classList.add('has-selection');
+
+            // 创建画布
+            const canvas = document.createElement('canvas');
+            canvas.style.cssText = `
+                position: absolute;
+                top: 0;
+                left: 0;
+                width: 100%;
+                height: 100%;
+                pointer-events: none;
+            `;
+
+            // 清空预览区（移除旧画布）
+            const oldCanvas = previewArea.querySelector('canvas');
+            if (oldCanvas) oldCanvas.remove();
+
+            previewArea.appendChild(canvas);
+
+            const ctx = canvas.getContext('2d');
+
+            function resize() {
+                canvas.width = previewArea.offsetWidth;
+                canvas.height = previewArea.offsetHeight;
+
+                if (selection) {
+                    // 绘制选择框
+                    ctx.strokeStyle = '#6366f1';
+                    ctx.lineWidth = 2;
+                    ctx.setLineDash([5, 5]);
+                    ctx.strokeRect(selection.x, selection.y, selection.width, selection.height);
+
+                    // 绘制中心点
+                    const centerX = selection.x + selection.width / 2;
+                    const centerY = selection.y + selection.height / 2;
+
+                    ctx.setLineDash([]);
+                    ctx.beginPath();
+                    ctx.arc(centerX, centerY, 8, 0, Math.PI * 2);
+                    ctx.fillStyle = 'rgba(99, 102, 241, 0.5)';
+                    ctx.fill();
+                    ctx.strokeStyle = '#6366f1';
+                    ctx.lineWidth = 2;
+                    ctx.stroke();
+
+                    // 中心十字
+                    ctx.beginPath();
+                    ctx.moveTo(centerX - 15, centerY);
+                    ctx.lineTo(centerX + 15, centerY);
+                    ctx.moveTo(centerX, centerY - 15);
+                    ctx.lineTo(centerX, centerY + 15);
+                    ctx.strokeStyle = '#6366f1';
+                    ctx.lineWidth = 2;
+                    ctx.stroke();
+                }
+            }
+
+            resize();
+            window.addEventListener('resize', resize);
+        }
+
+        // 开始连点
+        function startClicking() {
+            if (!selection || isRunning) return;
+
+            isRunning = true;
+            startBtn.classList.add('hidden');
+            stopBtn.classList.remove('hidden');
+            selectBtn.disabled = true;
+            intervalInput.disabled = true;
+
+            clickCount = 0;
+            clickCountEl.textContent = '0';
+            updateStatus('running');
+
+            const interval = parseInt(intervalInput.value) || 500;
+            const centerX = selection.x + selection.width / 2;
+            const centerY = selection.y + selection.height / 2;
+
+            // 使用setInterval进行连续点击
+            clickTimer = setInterval(() => {
+                // 模拟鼠标点击
+                simulateClick(centerX, centerY);
+
+                // 显示点击效果
+                showClickEffect(centerX, centerY);
+
+                // 更新计数
+                clickCount++;
+                clickCountEl.textContent = clickCount;
+            }, interval);
+        }
+
+        // 停止连点
+        function stopClicking() {
+            isRunning = false;
+            if (clickTimer) {
+                clearInterval(clickTimer);
+                clickTimer = null;
+            }
+
+            stopBtn.classList.add('hidden');
+            startBtn.classList.remove('hidden');
+            selectBtn.disabled = false;
+            intervalInput.disabled = false;
+
+            updateStatus('ready');
+        }
+
+        // 模拟点击
+        function simulateClick(x, y) {
+            // 创建并分发点击事件
+            const event = new MouseEvent('click', {
+                clientX: x,
+                clientY: y,
+                bubbles: true,
+                cancelable: true,
+                view: window
+            });
+
+            // 获取点击位置的元素
+            const target = document.elementFromPoint(x, y);
+            if (target) {
+                target.dispatchEvent(event);
+            }
+        }
+
+        // 显示点击效果
+        function showClickEffect(x, y) {
+            const effect = document.createElement('div');
+            effect.className = 'click-effect';
+            effect.style.left = x + 'px';
+            effect.style.top = y + 'px';
+            document.body.appendChild(effect);
+
+            setTimeout(() => effect.remove(), 400);
+        }
+
+        // 更新状态
+        function updateStatus(status) {
+            statusDot.className = 'status-dot ' + status;
+
+            switch(status) {
+                case 'ready':
+                    statusText.textContent = '准备就绪';
+                    break;
+                case 'running':
+                    statusText.textContent = '连点中...';
+                    break;
+                default:
+                    statusText.textContent = '等待选择区域';
+            }
+        }
+
+        // 重置
+        function resetAll() {
+            stopClicking();
+            selection = null;
+
+            document.getElementById('infoX').textContent = '--';
+            document.getElementById('infoY').textContent = '--';
+            document.getElementById('infoW').textContent = '--';
+            document.getElementById('infoH').textContent = '--';
+
+            previewArea.classList.remove('has-selection');
+            const canvas = previewArea.querySelector('canvas');
+            if (canvas) canvas.remove();
+
+            startBtn.disabled = true;
+            selectBtnText.textContent = '选择点击区域';
+
+            clickCount = 0;
+            clickCountEl.textContent = '0';
+
+            updateStatus('idle');
+        }
+
+        // 键盘快捷键
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') {
+                cancelSelection();
+                if (isRunning) stopClicking();
+            }
+            if (e.key === ' ' && selection && !isSelecting) {
+                e.preventDefault();
+                if (isRunning) {
+                    stopClicking();
+                } else {
+                    startClicking();
+                }
+            }
+        });
+    </script>
+</body>
+</html>

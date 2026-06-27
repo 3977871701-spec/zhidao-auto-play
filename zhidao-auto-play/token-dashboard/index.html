@@ -1,0 +1,726 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <meta name="theme-color" content="#1a1a2e">
+    <title>Token Dashboard</title>
+    <style>
+        /* ========== CSS Reset & Variables ========== */
+        *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+        :root {
+            --bg-primary: #0f0f1a;
+            --bg-card: #1a1a2e;
+            --bg-card-hover: #22223f;
+            --text-primary: #e8e8f0;
+            --text-secondary: #8888aa;
+            --accent: #6c5ce7;
+            --accent-glow: rgba(108, 92, 231, 0.3);
+            --accent-green: #00b894;
+            --accent-orange: #fdcb6e;
+            --accent-red: #e17055;
+            --accent-blue: #74b9ff;
+            --border: rgba(255,255,255,0.08);
+            --shadow: 0 4px 20px rgba(0,0,0,0.4);
+            --radius: 16px;
+            --radius-sm: 10px;
+        }
+
+        [data-theme="light"] {
+            --bg-primary: #f0f2f5;
+            --bg-card: #ffffff;
+            --bg-card-hover: #f5f5fa;
+            --text-primary: #1a1a2e;
+            --text-secondary: #666688;
+            --accent: #6c5ce7;
+            --accent-glow: rgba(108, 92, 231, 0.15);
+            --border: rgba(0,0,0,0.08);
+            --shadow: 0 4px 20px rgba(0,0,0,0.1);
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background: var(--bg-primary);
+            color: var(--text-primary);
+            min-height: 100vh;
+            transition: background 0.3s, color 0.3s;
+            -webkit-tap-highlight-color: transparent;
+            overscroll-behavior: none;
+        }
+
+        /* ========== Layout ========== */
+        .container {
+            max-width: 520px;
+            margin: 0 auto;
+            padding: 16px 14px 100px;
+        }
+
+        /* ========== Header ========== */
+        .header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 10px 0 20px;
+        }
+
+        .header-title {
+            font-size: 20px;
+            font-weight: 700;
+            letter-spacing: -0.5px;
+        }
+
+        .header-title span { color: var(--accent); }
+
+        .theme-toggle {
+            width: 44px; height: 44px;
+            border-radius: 50%;
+            border: none;
+            background: var(--bg-card);
+            color: var(--text-primary);
+            font-size: 20px;
+            cursor: pointer;
+            display: flex; align-items: center; justify-content: center;
+            transition: background 0.2s, transform 0.2s;
+            box-shadow: var(--shadow);
+        }
+        .theme-toggle:active { transform: scale(0.93); }
+
+        /* ========== Live Badge ========== */
+        .live-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            background: rgba(0,184,148,0.15);
+            border: 1px solid rgba(0,184,148,0.3);
+            color: var(--accent-green);
+            padding: 5px 12px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 600;
+            margin-bottom: 16px;
+        }
+        .live-dot {
+            width: 7px; height: 7px;
+            background: var(--accent-green);
+            border-radius: 50%;
+            animation: pulse 1.8s ease-in-out infinite;
+        }
+        @keyframes pulse {
+            0%, 100% { opacity: 1; transform: scale(1); }
+            50% { opacity: 0.4; transform: scale(0.7); }
+        }
+
+        /* ========== Cards ========== */
+        .card {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            padding: 18px 20px;
+            margin-bottom: 14px;
+            box-shadow: var(--shadow);
+            transition: background 0.3s;
+        }
+
+        .card-label {
+            font-size: 11px;
+            font-weight: 600;
+            color: var(--text-secondary);
+            text-transform: uppercase;
+            letter-spacing: 0.8px;
+            margin-bottom: 6px;
+        }
+
+        .card-value {
+            font-size: 32px;
+            font-weight: 800;
+            letter-spacing: -1px;
+            color: var(--text-primary);
+        }
+
+        .card-value.small { font-size: 22px; }
+
+        /* Session and Today row */
+        .stats-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px;
+            margin-bottom: 14px;
+        }
+
+        /* Token number animation */
+        .token-count { transition: all 0.3s ease; }
+
+        /* ========== API Key Card ========== */
+        .api-key-card {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+        }
+
+        .api-key-display {
+            font-family: 'Courier New', monospace;
+            font-size: 13px;
+            color: var(--accent-blue);
+            background: rgba(116,185,255,0.1);
+            border: 1px solid rgba(116,185,255,0.2);
+            padding: 6px 12px;
+            border-radius: 8px;
+            flex: 1;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            white-space: nowrap;
+        }
+
+        .btn {
+            border: none;
+            border-radius: var(--radius-sm);
+            font-size: 13px;
+            font-weight: 600;
+            padding: 10px 16px;
+            cursor: pointer;
+            transition: all 0.2s;
+            min-height: 44px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+            white-space: nowrap;
+        }
+
+        .btn:active { transform: scale(0.96); }
+
+        .btn-primary {
+            background: var(--accent);
+            color: #fff;
+            box-shadow: 0 4px 15px var(--accent-glow);
+        }
+
+        .btn-ghost {
+            background: transparent;
+            color: var(--text-secondary);
+            border: 1px solid var(--border);
+        }
+
+        /* ========== Models Section ========== */
+        .section-title {
+            font-size: 13px;
+            font-weight: 700;
+            color: var(--text-secondary);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 10px;
+            margin-top: 6px;
+        }
+
+        .model-list { display: flex; flex-direction: column; gap: 8px; }
+
+        .model-item {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: var(--radius-sm);
+            padding: 12px 14px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+            transition: background 0.2s;
+        }
+
+        .model-name {
+            font-size: 13px;
+            font-weight: 600;
+            min-width: 90px;
+        }
+
+        .model-bar-wrap {
+            flex: 1;
+            height: 8px;
+            background: rgba(255,255,255,0.06);
+            border-radius: 4px;
+            overflow: hidden;
+        }
+
+        [data-theme="light"] .model-bar-wrap {
+            background: rgba(0,0,0,0.08);
+        }
+
+        .model-bar-fill {
+            height: 100%;
+            border-radius: 4px;
+            background: var(--accent);
+            transition: width 0.5s ease;
+            min-width: 4px;
+        }
+
+        .model-stats {
+            text-align: right;
+            min-width: 80px;
+        }
+
+        .model-tokens {
+            font-size: 14px;
+            font-weight: 700;
+            display: block;
+        }
+
+        .model-requests {
+            font-size: 11px;
+            color: var(--text-secondary);
+        }
+
+        /* Model colors */
+        .model-item[data-model="MiniMax-M2"] .model-bar-fill { background: #6c5ce7; }
+        .model-item[data-model="GPT-4"] .model-bar-fill { background: #74b9ff; }
+        .model-item[data-model="Claude-3"] .model-bar-fill { background: #00b894; }
+        .model-item[data-model="Other"] .model-bar-fill { background: #fdcb6e; }
+        .model-item[data-model="MiniMax-M2"] .model-name { color: #a29bfe; }
+        .model-item[data-model="GPT-4"] .model-name { color: #74b9ff; }
+        .model-item[data-model="Claude-3"] .model-name { color: #00b894; }
+        .model-item[data-model="Other"] .model-name { color: #fdcb6e; }
+
+        /* ========== History Chart ========== */
+        .chart-container {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            padding: 18px 14px 10px;
+            margin-bottom: 14px;
+            box-shadow: var(--shadow);
+        }
+
+        .chart-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 12px;
+        }
+
+        .chart-title {
+            font-size: 13px;
+            font-weight: 700;
+            color: var(--text-secondary);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .chart-legend {
+            font-size: 11px;
+            color: var(--text-secondary);
+        }
+
+        #historyChart {
+            width: 100%;
+            height: 120px;
+            display: block;
+        }
+
+        /* ========== Bottom Action Bar ========== */
+        .action-bar {
+            position: fixed;
+            bottom: 0;
+            left: 0; right: 0;
+            background: var(--bg-primary);
+            border-top: 1px solid var(--border);
+            padding: 12px 16px;
+            display: flex;
+            gap: 10px;
+            z-index: 100;
+            backdrop-filter: blur(10px);
+        }
+
+        .action-bar .btn { flex: 1; min-height: 48px; font-size: 14px; }
+
+        /* ========== Toast Notification ========== */
+        .toast {
+            position: fixed;
+            top: 16px;
+            left: 50%;
+            transform: translateX(-50%) translateY(-60px);
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            color: var(--text-primary);
+            padding: 10px 18px;
+            border-radius: 10px;
+            font-size: 13px;
+            font-weight: 600;
+            box-shadow: var(--shadow);
+            transition: transform 0.3s ease;
+            z-index: 999;
+            white-space: nowrap;
+        }
+        .toast.show { transform: translateX(-50%) translateY(0); }
+
+        /* ========== Responsive ========== */
+        @media (min-width: 600px) {
+            .container { max-width: 600px; }
+            .card-value { font-size: 40px; }
+        }
+
+        @media (max-width: 380px) {
+            .card-value { font-size: 26px; }
+        }
+
+        /* ========== Loading/Error states ========== */
+        .loading-shimmer {
+            background: linear-gradient(90deg, var(--bg-card) 25%, var(--bg-card-hover) 50%, var(--bg-card) 75%);
+            background-size: 200% 100%;
+            animation: shimmer 1.5s infinite;
+        }
+        @keyframes shimmer { 0% { background-position: 200% 0; } 100% { background-position: -200% 0; } }
+
+        .error-msg {
+            color: var(--accent-red);
+            font-size: 12px;
+            padding: 8px 0;
+            display: none;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+
+        <!-- Header -->
+        <div class="header">
+            <div class="header-title">📊 <span>Token</span> Dashboard</div>
+            <button class="theme-toggle" id="themeToggle" aria-label="Toggle theme">🌙</button>
+        </div>
+
+        <!-- Live Status Badge -->
+        <div class="live-badge">
+            <div class="live-dot"></div>
+            LIVE · <span id="lastUpdate">--:--:--</span>
+        </div>
+
+        <!-- Error Display -->
+        <div class="error-msg" id="errorMsg"></div>
+
+        <!-- Session + Today + Total Tokens -->
+        <div class="stats-row">
+            <div class="card">
+                <div class="card-label">Session Tokens</div>
+                <div class="card-value token-count" id="sessionTokens">0</div>
+                <div class="card-label" style="margin-top:4px;font-size:10px;color:var(--text-secondary)" id="sessionModel">—</div>
+            </div>
+            <div class="card">
+                <div class="card-label">Today Tokens</div>
+                <div class="card-value token-count" id="todayTokens">0</div>
+            </div>
+            <div class="card">
+                <div class="card-label">All-Time Total</div>
+                <div class="card-value token-count" id="totalTokens" style="font-size:22px">0</div>
+            </div>
+        </div>
+
+        <!-- Info Card -->
+        <div class="card api-key-card">
+            <div>
+                <div class="card-label">Sessions</div>
+                <div class="api-key-display" id="sessionsInfo">— sessions · — files</div>
+            </div>
+            <button class="btn btn-ghost" id="refreshBtn2" style="min-width:44px;padding:10px;" title="Refresh now">↻</button>
+        </div>
+
+        <!-- Per-Model Breakdown -->
+        <div class="section-title">Usage by Model</div>
+        <div class="model-list" id="modelList">
+            <div class="model-item" data-model="MiniMax-M2">
+                <div class="model-name">MiniMax-M2</div>
+                <div class="model-bar-wrap"><div class="model-bar-fill" style="width:0%"></div></div>
+                <div class="model-stats">
+                    <span class="model-tokens" id="m-MiniMax-M2-tokens">0</span>
+                    <span class="model-requests" id="m-MiniMax-M2-reqs">0 reqs</span>
+                </div>
+            </div>
+            <div class="model-item" data-model="GPT-4">
+                <div class="model-name">GPT-4</div>
+                <div class="model-bar-wrap"><div class="model-bar-fill" style="width:0%"></div></div>
+                <div class="model-stats">
+                    <span class="model-tokens" id="m-GPT-4-tokens">0</span>
+                    <span class="model-requests" id="m-GPT-4-reqs">0 reqs</span>
+                </div>
+            </div>
+            <div class="model-item" data-model="Claude-3">
+                <div class="model-name">Claude-3</div>
+                <div class="model-bar-wrap"><div class="model-bar-fill" style="width:0%"></div></div>
+                <div class="model-stats">
+                    <span class="model-tokens" id="m-Claude-3-tokens">0</span>
+                    <span class="model-requests" id="m-Claude-3-reqs">0 reqs</span>
+                </div>
+            </div>
+            <div class="model-item" data-model="Other">
+                <div class="model-name">Other</div>
+                <div class="model-bar-wrap"><div class="model-bar-fill" style="width:0%"></div></div>
+                <div class="model-stats">
+                    <span class="model-tokens" id="m-Other-tokens">0</span>
+                    <span class="model-requests" id="m-Other-reqs">0 reqs</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- History Chart -->
+        <div class="chart-container">
+            <div class="chart-header">
+                <div class="chart-title">Recent History</div>
+                <div class="chart-legend" id="chartLegend">Last 20 requests</div>
+            </div>
+            <svg id="historyChart" viewBox="0 0 400 120" preserveAspectRatio="none">
+                <defs>
+                    <linearGradient id="chartGrad" x1="0" y1="0" x2="0" y2="1">
+                        <stop offset="0%" stop-color="#6c5ce7" stop-opacity="0.4"/>
+                        <stop offset="100%" stop-color="#6c5ce7" stop-opacity="0"/>
+                    </linearGradient>
+                </defs>
+                <path id="chartAreaFill" fill="url(#chartGrad)" d=""/>
+                <path id="chartLine" fill="none" stroke="#6c5ce7" stroke-width="2" stroke-linecap="round" d=""/>
+                <g id="chartDots"></g>
+            </svg>
+        </div>
+
+    </div>
+
+    <!-- Bottom Action Bar -->
+    <div class="action-bar">
+        <button class="btn btn-ghost" id="resetBtn">🔄 Reset Session</button>
+        <button class="btn btn-primary" id="refreshBtn">↻ Refresh</button>
+    </div>
+
+    <!-- Toast -->
+    <div class="toast" id="toast"></div>
+
+    <script>
+        /* ===================================================
+           Token Dashboard Frontend JavaScript
+           Auto-refresh every 5 seconds
+        =================================================== */
+
+        const REFRESH_INTERVAL = 10000;  // 10 seconds
+        let refreshTimer = null;
+        let chartData = [];
+
+        // ---- DOM Elements ----
+        const $sessionTokens = document.getElementById('sessionTokens');
+        const $todayTokens = document.getElementById('todayTokens');
+        const $lastUpdate = document.getElementById('lastUpdate');
+        const $errorMsg = document.getElementById('errorMsg');
+        const $toast = document.getElementById('toast');
+        const $themeToggle = document.getElementById('themeToggle');
+        const $resetBtn = document.getElementById('resetBtn');
+        const $refreshBtn = document.getElementById('refreshBtn');
+        const $refreshBtn2 = document.getElementById('refreshBtn2');
+
+        // Chart elements
+        const $chartAreaFill = document.getElementById('chartAreaFill');
+        const $chartLine = document.getElementById('chartLine');
+        const $chartDots = document.getElementById('chartDots');
+        const $chartLegend = document.getElementById('chartLegend');
+
+        // ---- Utility Functions ----
+        function formatNumber(n) {
+            if (n >= 1000000) return (n / 1000000).toFixed(2) + 'M';
+            if (n >= 1000) return (n / 1000).toFixed(1) + 'K';
+            return n.toString();
+        }
+
+        function animateValue(el, newVal) {
+            const oldVal = parseInt(el.textContent.replace(/,/g, '')) || 0;
+            if (oldVal === newVal) return;
+            el.style.transform = 'scale(1.06)';
+            el.style.color = '#6c5ce7';
+            setTimeout(() => {
+                el.style.transform = 'scale(1)';
+                el.style.color = '';
+            }, 300);
+            el.textContent = formatNumber(newVal);
+        }
+
+        function showToast(msg, duration = 2500) {
+            $toast.textContent = msg;
+            $toast.classList.add('show');
+            setTimeout(() => $toast.classList.remove('show'), duration);
+        }
+
+        function hideError() { $errorMsg.style.display = 'none'; }
+        function showError(msg) {
+            $errorMsg.textContent = '⚠ ' + msg;
+            $errorMsg.style.display = 'block';
+        }
+
+        // ---- Theme Toggle ----
+        function applyTheme(theme) {
+            document.documentElement.setAttribute('data-theme', theme);
+            $themeToggle.textContent = theme === 'light' ? '🌙' : '☀️';
+            try { localStorage.setItem('theme', theme); } catch(e) {}
+        }
+
+        (function initTheme() {
+            try {
+                const saved = localStorage.getItem('theme');
+                if (saved) applyTheme(saved);
+            } catch(e) {}
+        })();
+
+        $themeToggle.addEventListener('click', () => {
+            const current = document.documentElement.getAttribute('data-theme');
+            applyTheme(current === 'light' ? 'dark' : 'light');
+        });
+
+        // ---- API Calls ----
+        async function fetchStatus() {
+            try {
+                const res = await fetch('/api/status?t=' + Date.now());
+                if (!res.ok) throw new Error('Server error: ' + res.status);
+                const data = await res.json();
+                hideError();
+                updateUI(data);
+            } catch (e) {
+                showError('Cannot connect to server. Is app.py running?');
+            }
+        }
+
+        async function fetchHistory() {
+            try {
+                const res = await fetch('/api/history?t=' + Date.now());
+                if (!res.ok) return;
+                const data = await res.json();
+                updateChart(data);
+            } catch(e) {}
+        }
+
+        // ---- UI Update ----
+        function updateUI(data) {
+            animateValue($sessionTokens, data.session_tokens || 0);
+            animateValue($todayTokens, data.today_tokens || 0);
+            if (document.getElementById('totalTokens')) {
+                animateValue(document.getElementById('totalTokens'), data.total_tokens || 0);
+            }
+            if (document.getElementById('sessionModel')) {
+                const model = data.session_model || '—';
+                document.getElementById('sessionModel').textContent = model;
+            }
+            if (document.getElementById('sessionsInfo')) {
+                document.getElementById('sessionsInfo').textContent =
+                    `${data.session_count || 0} sessions · ${data.file_count || 0} files`;
+            }
+            $lastUpdate.textContent = data.last_update || '--:--:--';
+
+            // Update models
+            const models = data.models || {};
+            let maxTokens = 1;
+            Object.values(models).forEach(m => {
+                if (m.tokens > maxTokens) maxTokens = m.tokens;
+            });
+
+            ['MiniMax-M2', 'GPT-4', 'Claude-3', 'Other'].forEach(key => {
+                const m = models[key] || { tokens: 0, requests: 0 };
+                document.getElementById(`m-${key}-tokens`).textContent = formatNumber(m.tokens);
+                document.getElementById(`m-${key}-reqs`).textContent = `${m.requests} reqs`;
+                const bar = document.querySelector(`.model-item[data-model="${key}"] .model-bar-fill`);
+                if (bar) {
+                    const pct = Math.max(4, (m.tokens / maxTokens) * 100);
+                    bar.style.width = pct + '%';
+                }
+            });
+        }
+
+        // ---- Chart Rendering ----
+        function updateChart(history) {
+            if (!history || history.length === 0) {
+                $chartLine.setAttribute('d', '');
+                $chartAreaFill.setAttribute('d', '');
+                $chartDots.innerHTML = '';
+                $chartLegend.textContent = 'No data yet';
+                return;
+            }
+
+            const W = 400, H = 120, PAD = 5;
+            const last20 = history.slice(-20);
+            chartData = last20;
+
+            const maxTokens = Math.max(...last20.map(h => h.tokens), 1);
+            const count = last20.length;
+            const stepX = (W - PAD * 2) / Math.max(count - 1, 1);
+            const scaleY = (H - PAD * 2) / maxTokens;
+
+            const points = last20.map((h, i) => ({
+                x: PAD + i * stepX,
+                y: H - PAD - h.tokens * scaleY
+            }));
+
+            // Build SVG path
+            const lineD = points.map((p, i) => (i === 0 ? 'M' : 'L') + p.x.toFixed(1) + ',' + p.y.toFixed(1)).join(' ');
+            const areaD = lineD +
+                ' L' + (PAD + (count - 1) * stepX).toFixed(1) + ',' + (H - PAD) +
+                ' L' + PAD.toFixed(1) + ',' + (H - PAD) + ' Z';
+
+            $chartLine.setAttribute('d', lineD);
+            $chartAreaFill.setAttribute('d', areaD);
+
+            // Dots for last 5 points
+            $chartDots.innerHTML = '';
+            const showDots = last20.slice(-5);
+            const offsetStart = Math.max(0, count - 5);
+            showDots.forEach((h, i) => {
+                const p = points[offsetStart + i];
+                if (!p) return;
+                const c = document.createElementNS('http://www.w3.org/2000/svg', 'circle');
+                c.setAttribute('cx', p.x.toFixed(1));
+                c.setAttribute('cy', p.y.toFixed(1));
+                c.setAttribute('r', '3');
+                c.setAttribute('fill', '#6c5ce7');
+                c.style.cursor = 'pointer';
+                c.setAttribute('data-info', `${h.time} · ${formatNumber(h.tokens)} tokens · ${h.model || '?'}`);
+                c.addEventListener('mouseover', (e) => {
+                    showToast(e.target.getAttribute('data-info'), 3000);
+                });
+                $chartDots.appendChild(c);
+            });
+
+            $chartLegend.textContent = `Last ${count} request${count !== 1 ? 's' : ''}`;
+        }
+
+        // ---- Actions ----
+        async function resetSession() {
+            if (!confirm('Reset session token counter?')) return;
+            try {
+                const res = await fetch('/api/reset', { method: 'POST' });
+                if (res.ok) {
+                    showToast('✅ Session reset');
+                    fetchStatus();
+                    fetchHistory();
+                }
+            } catch(e) { showToast('❌ Reset failed'); }
+        }
+
+        function manualRefresh() {
+            fetchStatus();
+            fetchHistory();
+            showToast('🔄 Refreshed');
+        }
+
+        // ---- Auto-refresh ----
+        function startAutoRefresh() {
+            fetchStatus();
+            fetchHistory();
+            refreshTimer = setInterval(() => {
+                fetchStatus();
+                fetchHistory();
+            }, REFRESH_INTERVAL);
+        }
+
+        // ---- Event Listeners ----
+        $resetBtn.addEventListener('click', resetSession);
+        $refreshBtn.addEventListener('click', manualRefresh);
+        if ($refreshBtn2) $refreshBtn2.addEventListener('click', manualRefresh);
+
+        // Touch feedback
+        document.querySelectorAll('.btn').forEach(btn => {
+            btn.addEventListener('touchstart', () => {}, { passive: true });
+        });
+
+        // ---- Start ----
+        startAutoRefresh();
+    </script>
+</body>
+</html>

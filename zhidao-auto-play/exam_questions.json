@@ -1,0 +1,817 @@
+[
+  {
+    "index": 0,
+    "num": "1",
+    "options": [
+      {
+        "input_value": "A",
+        "key": "A",
+        "text": "2024年10月30日"
+      },
+      {
+        "input_value": "B",
+        "key": "B",
+        "text": "2025年10月30日"
+      },
+      {
+        "input_value": "C",
+        "key": "C",
+        "text": "2025年12月4日"
+      },
+      {
+        "input_value": "D",
+        "key": "D",
+        "text": "2026年1月5日"
+      }
+    ],
+    "stem": "中美两国元首在韩国釜山会晤，就事关中美关系的重大问题深入沟通，达成重要共识。这次会晤发生在？",
+    "type": "single",
+    "type_text": "1.单选题\n      (3分)"
+  },
+  {
+    "index": 1,
+    "num": "2",
+    "options": [
+      {
+        "input_value": "A",
+        "key": "A",
+        "text": "军事同盟、共同防御"
+      },
+      {
+        "input_value": "B",
+        "key": "B",
+        "text": "不结盟、不对抗、不针对第三方"
+      },
+      {
+        "input_value": "C",
+        "key": "C",
+        "text": "竞争与合作并存"
+      },
+      {
+        "input_value": "D",
+        "key": "D",
+        "text": "政冷经热"
+      }
+    ],
+    "stem": "中俄关系走出了一条什么样的相处之道，树立了相邻国家关系的典范？",
+    "type": "single",
+    "type_text": "2.单选题\n      (3分)"
+  },
+  {
+    "index": 2,
+    "num": "3",
+    "options": [
+      {
+        "input_value": "A",
+        "key": "A",
+        "text": "经济危机频发"
+      },
+      {
+        "input_value": "B",
+        "key": "B",
+        "text": "出现了侵略性大国或大国之间的矛盾难以调和"
+      },
+      {
+        "input_value": "C",
+        "key": "C",
+        "text": "宗教与文明冲突"
+      },
+      {
+        "input_value": "D",
+        "key": "D",
+        "text": "资源日益短缺"
+      }
+    ],
+    "stem": "从历史看，人类惨遭战乱的主要原因是？",
+    "type": "single",
+    "type_text": "3.单选题\n      (3分)"
+  },
+  {
+    "index": 3,
+    "num": "4",
+    "options": [
+      {
+        "input_value": "A",
+        "key": "A",
+        "text": "中国共产党第十九次全国代表大会"
+      },
+      {
+        "input_value": "B",
+        "key": "B",
+        "text": "第二届世界互联网大会"
+      },
+      {
+        "input_value": "C",
+        "key": "C",
+        "text": "首届数字中国建设峰会"
+      },
+      {
+        "input_value": "D",
+        "key": "D",
+        "text": "党的十九届五中全会"
+      }
+    ],
+    "stem": "“数字中国”这一概念首次被提出的场合是？",
+    "type": "single",
+    "type_text": "4.单选题\n      (3分)"
+  },
+  {
+    "index": 4,
+    "num": "5",
+    "options": [
+      {
+        "input_value": "A",
+        "key": "A",
+        "text": "14年"
+      },
+      {
+        "input_value": "B",
+        "key": "B",
+        "text": "15年"
+      },
+      {
+        "input_value": "C",
+        "key": "C",
+        "text": "16年"
+      },
+      {
+        "input_value": "D",
+        "key": "D",
+        "text": "17年"
+      }
+    ],
+    "stem": "2025年，我国制造业总体规模已连续多少年稳居世界首位？",
+    "type": "single",
+    "type_text": "5.单选题\n      (3分)"
+  },
+  {
+    "index": 5,
+    "num": "6",
+    "options": [
+      {
+        "input_value": "A",
+        "key": "A",
+        "text": "50%左右"
+      },
+      {
+        "input_value": "B",
+        "key": "B",
+        "text": "60%左右"
+      },
+      {
+        "input_value": "C",
+        "key": "C",
+        "text": "70%左右"
+      },
+      {
+        "input_value": "D",
+        "key": "D",
+        "text": "80%左右"
+      }
+    ],
+    "stem": "传统产业是我国产业体系和实体经济的“基本盘”，其在制造业中的增加值占比大约为？",
+    "type": "single",
+    "type_text": "6.单选题\n      (3分)"
+  },
+  {
+    "index": 6,
+    "num": "7",
+    "options": [
+      {
+        "input_value": "A",
+        "key": "A",
+        "text": "战略性新兴产业"
+      },
+      {
+        "input_value": "B",
+        "key": "B",
+        "text": "先进制造业"
+      },
+      {
+        "input_value": "C",
+        "key": "C",
+        "text": "现代服务业"
+      },
+      {
+        "input_value": "D",
+        "key": "D",
+        "text": "现代化基础设施"
+      }
+    ],
+    "stem": "“十五五”规划建议提出，构建现代化产业体系，要以什么为骨干？",
+    "type": "single",
+    "type_text": "7.单选题\n      (3分)"
+  },
+  {
+    "index": 7,
+    "num": "8",
+    "options": [
+      {
+        "input_value": "A",
+        "key": "A",
+        "text": "国内生产总值位居世界第一"
+      },
+      {
+        "input_value": "B",
+        "key": "B",
+        "text": "人均国内生产总值达到中等发达国家水平"
+      },
+      {
+        "input_value": "C",
+        "key": "C",
+        "text": "建成现代化经济体系"
+      },
+      {
+        "input_value": "D",
+        "key": "D",
+        "text": "实现高水平科技自立自强"
+      }
+    ],
+    "stem": "《建议》提出，到2035年基本实现社会主义现代化的一个重要标志性指标是？",
+    "type": "single",
+    "type_text": "8.单选题\n      (3分)"
+  },
+  {
+    "index": 8,
+    "num": "9",
+    "options": [
+      {
+        "input_value": "A",
+        "key": "A",
+        "text": "开局起步"
+      },
+      {
+        "input_value": "B",
+        "key": "B",
+        "text": "承前启后"
+      },
+      {
+        "input_value": "C",
+        "key": "C",
+        "text": "全面收官"
+      },
+      {
+        "input_value": "D",
+        "key": "D",
+        "text": "远景展望"
+      }
+    ],
+    "stem": "“十五五”时期在我国基本实现社会主义现代化进程中的定位是？",
+    "type": "single",
+    "type_text": "9.单选题\n      (3分)"
+  },
+  {
+    "index": 9,
+    "num": "10",
+    "options": [
+      {
+        "input_value": "A",
+        "key": "A",
+        "text": "全面建成小康社会"
+      },
+      {
+        "input_value": "B",
+        "key": "B",
+        "text": "把我国建设成为社会主义现代化国家"
+      },
+      {
+        "input_value": "C",
+        "key": "C",
+        "text": "实现经济总量世界第一"
+      },
+      {
+        "input_value": "D",
+        "key": "D",
+        "text": "全面深化改革"
+      }
+    ],
+    "stem": "从“一五”计划到“十四五”规划，一以贯之的主题是（  ）？",
+    "type": "single",
+    "type_text": "10.单选题\n      (3分)"
+  },
+  {
+    "index": 10,
+    "num": "11",
+    "options": [
+      {
+        "input_value": "A",
+        "key": "A",
+        "text": "主题一以贯之"
+      },
+      {
+        "input_value": "B",
+        "key": "B",
+        "text": "认识不断深化"
+      },
+      {
+        "input_value": "C",
+        "key": "C",
+        "text": "内容日益充实"
+      },
+      {
+        "input_value": "D",
+        "key": "D",
+        "text": "程序更为完善"
+      },
+      {
+        "input_value": "E",
+        "key": "E",
+        "text": "定位愈加科学"
+      }
+    ],
+    "stem": "我国编制和实施五年规划(计划)的实践，呈现出以下哪些鲜明特点？",
+    "type": "multiple",
+    "type_text": "11.多选题\n      (4分)"
+  },
+  {
+    "index": 11,
+    "num": "12",
+    "options": [
+      {
+        "input_value": "A",
+        "key": "A",
+        "text": "坚持党的全面领导"
+      },
+      {
+        "input_value": "B",
+        "key": "B",
+        "text": "坚持人民至上"
+      },
+      {
+        "input_value": "C",
+        "key": "C",
+        "text": "坚持高质量发展"
+      },
+      {
+        "input_value": "D",
+        "key": "D",
+        "text": "坚持全面深化改革"
+      },
+      {
+        "input_value": "E",
+        "key": "E",
+        "text": "坚持有效市场和有为政府相结合"
+      },
+      {
+        "input_value": "F",
+        "key": "F",
+        "text": "坚持统筹发展和安全"
+      }
+    ],
+    "stem": "根据《建议》，“十五五”时期经济社会发展必须遵循的原则包括？",
+    "type": "multiple",
+    "type_text": "12.多选题\n      (4分)"
+  },
+  {
+    "index": 12,
+    "num": "13",
+    "options": [
+      {
+        "input_value": "A",
+        "key": "A",
+        "text": "高质量发展取得显著成效"
+      },
+      {
+        "input_value": "B",
+        "key": "B",
+        "text": "科技自立自强水平大幅提高"
+      },
+      {
+        "input_value": "C",
+        "key": "C",
+        "text": "人民生活品质不断提高"
+      },
+      {
+        "input_value": "D",
+        "key": "D",
+        "text": "美丽中国建设取得新的重大进展"
+      },
+      {
+        "input_value": "E",
+        "key": "E",
+        "text": "国家安全屏障更加巩固"
+      }
+    ],
+    "stem": "《建议》明确的“十五五”时期经济社会发展的主要目标包括以下哪些方面？",
+    "type": "multiple",
+    "type_text": "13.多选题\n      (4分)"
+  },
+  {
+    "index": 13,
+    "num": "14",
+    "options": [
+      {
+        "input_value": "A",
+        "key": "A",
+        "text": "国内生产总值接连跨越多个十万亿元台阶"
+      },
+      {
+        "input_value": "B",
+        "key": "B",
+        "text": "我国在全球创新指数排名中首次跃升至第10位"
+      },
+      {
+        "input_value": "C",
+        "key": "C",
+        "text": "新能源汽车产销量连续11年保持全球第一"
+      },
+      {
+        "input_value": "D",
+        "key": "D",
+        "text": "我国建成了世界上规模最大的社会保障体系"
+      },
+      {
+        "input_value": "E",
+        "key": "E",
+        "text": "人均预期寿命达到80岁"
+      }
+    ],
+    "stem": "以下关于“十四五”时期我国发展成就的表述，正确的有？",
+    "type": "multiple",
+    "type_text": "14.多选题\n      (4分)"
+  },
+  {
+    "index": 14,
+    "num": "15",
+    "options": [
+      {
+        "input_value": "A",
+        "key": "A",
+        "text": "数字产业总体大而不强，部分核心领域存在“卡脖子”风险"
+      },
+      {
+        "input_value": "B",
+        "key": "B",
+        "text": "技术原创能力与发达国家相比仍有差距"
+      },
+      {
+        "input_value": "C",
+        "key": "C",
+        "text": "数据要素流通利用存在堵点，四成数据仅被存储而未使用"
+      },
+      {
+        "input_value": "D",
+        "key": "D",
+        "text": "数据确权难、流通交易难问题依然存在"
+      },
+      {
+        "input_value": "E",
+        "key": "E",
+        "text": "部门间、地区间数据共享壁垒尚未彻底打破"
+      }
+    ],
+    "stem": "数字中国建设面临的风险挑战，主要包括？",
+    "type": "multiple",
+    "type_text": "15.多选题\n      (4分)"
+  },
+  {
+    "index": 15,
+    "num": "16",
+    "options": [
+      {
+        "input_value": "A",
+        "key": "A",
+        "text": "大国合作是维护世界和平的关键因素"
+      },
+      {
+        "input_value": "B",
+        "key": "B",
+        "text": "大国协调是世界经济复苏的重要动力"
+      },
+      {
+        "input_value": "C",
+        "key": "C",
+        "text": "大国对抗是国际关系演变的常态"
+      },
+      {
+        "input_value": "D",
+        "key": "D",
+        "text": "大国担当为完善全球治理发挥重要作用"
+      }
+    ],
+    "stem": "教材从多个维度阐述了大国关系在当今世界的重要性，主要包括？",
+    "type": "multiple",
+    "type_text": "16.多选题\n      (4分)"
+  },
+  {
+    "index": 16,
+    "num": "17",
+    "options": [
+      {
+        "input_value": "A",
+        "key": "A",
+        "text": "权威性遭到侵蚀，《联合国宪章》宗旨和原则未能得到有效履行"
+      },
+      {
+        "input_value": "B",
+        "key": "B",
+        "text": "有效性亟待提升，联合国运行效率、应急反应能力有待提高"
+      },
+      {
+        "input_value": "C",
+        "key": "C",
+        "text": "代表性严重不足，广大发展中国家的代表性和发言权未能充分体现"
+      },
+      {
+        "input_value": "D",
+        "key": "D",
+        "text": "执行力过于强大，大国意志能够完全贯彻"
+      }
+    ],
+    "stem": "当前全球治理体系不适应、不匹配的问题空前突出，主要表现在哪些方面？",
+    "type": "multiple",
+    "type_text": "17.多选题\n      (4分)"
+  },
+  {
+    "index": 17,
+    "num": "18",
+    "options": [
+      {
+        "input_value": "A",
+        "key": "A",
+        "text": "固本升级，优化提升传统产业"
+      },
+      {
+        "input_value": "B",
+        "key": "B",
+        "text": "创新育新，培育壮大新兴产业和未来产业"
+      },
+      {
+        "input_value": "C",
+        "key": "C",
+        "text": "扩容提质，促进服务业优质高效发展"
+      },
+      {
+        "input_value": "D",
+        "key": "D",
+        "text": "强基增效，构建现代化基础设施体系"
+      },
+      {
+        "input_value": "E",
+        "key": "E",
+        "text": "脱虚向实，严格限制虚拟经济发展"
+      }
+    ],
+    "stem": "构建以先进制造业为骨干的现代化产业体系，主要任务包括？",
+    "type": "multiple",
+    "type_text": "18.多选题\n      (4分)"
+  },
+  {
+    "index": 18,
+    "num": "19",
+    "options": [
+      {
+        "input_value": "A",
+        "key": "A",
+        "text": "实体经济是大国发展正确的战略选择"
+      },
+      {
+        "input_value": "B",
+        "key": "B",
+        "text": "实体经济是筑牢现代化经济体系的坚实基础"
+      },
+      {
+        "input_value": "C",
+        "key": "C",
+        "text": "实体经济是构筑未来发展战略优势的重要支撑"
+      },
+      {
+        "input_value": "D",
+        "key": "D",
+        "text": "实体经济是实现全体人民共同富裕的有力保障"
+      },
+      {
+        "input_value": "E",
+        "key": "E",
+        "text": "实体经济是虚拟经济发展的根本前提"
+      }
+    ],
+    "stem": "实体经济的重要性包括？",
+    "type": "multiple",
+    "type_text": "19.多选题\n      (4分)"
+  },
+  {
+    "index": 19,
+    "num": "20",
+    "options": [
+      {
+        "input_value": "A",
+        "key": "A",
+        "text": "有利于抢占全球科技革命和产业变革先机，构筑国际竞争新优势"
+      },
+      {
+        "input_value": "B",
+        "key": "B",
+        "text": "有利于培育发展新质生产力，赋能高质量发展"
+      },
+      {
+        "input_value": "C",
+        "key": "C",
+        "text": "有利于促进治理体系和治理能力现代化，增进民生福祉"
+      },
+      {
+        "input_value": "D",
+        "key": "D",
+        "text": "有利于深化国际交流合作，推动构建人类命运共同体"
+      },
+      {
+        "input_value": "E",
+        "key": "E",
+        "text": "有利于全面实现乡村振兴，缩小城乡差距"
+      }
+    ],
+    "stem": "教材中概括了深入推进数字中国建设的重大战略意义，主要包括哪些方面？",
+    "type": "multiple",
+    "type_text": "20.多选题\n      (4分)"
+  },
+  {
+    "index": 20,
+    "num": "21",
+    "options": [
+      {
+        "input_value": "true",
+        "key": "",
+        "text": ""
+      },
+      {
+        "input_value": "false",
+        "key": "",
+        "text": ""
+      }
+    ],
+    "stem": "“十五五”时期是夯实基础、全面发力的关键时期。",
+    "type": "judge",
+    "type_text": "21.判断题\n      (3分)"
+  },
+  {
+    "index": 21,
+    "num": "22",
+    "options": [
+      {
+        "input_value": "true",
+        "key": "",
+        "text": ""
+      },
+      {
+        "input_value": "false",
+        "key": "",
+        "text": ""
+      }
+    ],
+    "stem": "党的二十大审议通过了《中共中央关于制定国民经济和社会发展第十五个五年规划的建议》。",
+    "type": "judge",
+    "type_text": "22.判断题\n      (3分)"
+  },
+  {
+    "index": 22,
+    "num": "23",
+    "options": [
+      {
+        "input_value": "true",
+        "key": "",
+        "text": ""
+      },
+      {
+        "input_value": "false",
+        "key": "",
+        "text": ""
+      }
+    ],
+    "stem": "发展未来产业，在国家层面应面面俱到、平均用力，在区域层面要防止一哄而上。",
+    "type": "judge",
+    "type_text": "23.判断题\n      (3分)"
+  },
+  {
+    "index": 23,
+    "num": "24",
+    "options": [
+      {
+        "input_value": "true",
+        "key": "",
+        "text": ""
+      },
+      {
+        "input_value": "false",
+        "key": "",
+        "text": ""
+      }
+    ],
+    "stem": "数字中国建设发轫于“数字福建”“数字浙江”的先行实践，党的十八大以来逐步上升为国家战略。",
+    "type": "judge",
+    "type_text": "24.判断题\n      (3分)"
+  },
+  {
+    "index": 24,
+    "num": "25",
+    "options": [
+      {
+        "input_value": "true",
+        "key": "",
+        "text": ""
+      },
+      {
+        "input_value": "false",
+        "key": "",
+        "text": ""
+      }
+    ],
+    "stem": "数据作为新型生产要素，与土地、劳动力、资本等传统要素的优化组合，能够拓展生产可能性边界，提升全要素生产率。",
+    "type": "judge",
+    "type_text": "25.判断题\n      (3分)"
+  },
+  {
+    "index": 25,
+    "num": "26",
+    "options": [
+      {
+        "input_value": "true",
+        "key": "",
+        "text": ""
+      },
+      {
+        "input_value": "false",
+        "key": "",
+        "text": ""
+      }
+    ],
+    "stem": "我国已实现“市市通千兆、县县通5G、村村通宽带”的目标，城乡数字鸿沟已完全消除。",
+    "type": "judge",
+    "type_text": "26.判断题\n      (3分)"
+  },
+  {
+    "index": 26,
+    "num": "27",
+    "options": [
+      {
+        "input_value": "true",
+        "key": "",
+        "text": ""
+      },
+      {
+        "input_value": "false",
+        "key": "",
+        "text": ""
+      }
+    ],
+    "stem": "我国人工智能专利数量占全球总量的60%，国产大模型发展已位列全球第一梯队。",
+    "type": "judge",
+    "type_text": "27.判断题\n      (3分)"
+  },
+  {
+    "index": 27,
+    "num": "28",
+    "options": [
+      {
+        "input_value": "true",
+        "key": "",
+        "text": ""
+      },
+      {
+        "input_value": "false",
+        "key": "",
+        "text": ""
+      }
+    ],
+    "stem": "大国之大，关键在于体量大、块头大、拳头大。",
+    "type": "judge",
+    "type_text": "28.判断题\n      (3分)"
+  },
+  {
+    "index": 28,
+    "num": "29",
+    "options": [
+      {
+        "input_value": "true",
+        "key": "",
+        "text": ""
+      },
+      {
+        "input_value": "false",
+        "key": "",
+        "text": ""
+      }
+    ],
+    "stem": "中国认为，“修昔底德陷阱”是历史的宿命，新兴大国和守成大国必有一战。",
+    "type": "judge",
+    "type_text": "29.判断题\n      (3分)"
+  },
+  {
+    "index": 29,
+    "num": "30",
+    "options": [
+      {
+        "input_value": "true",
+        "key": "",
+        "text": ""
+      },
+      {
+        "input_value": "false",
+        "key": "",
+        "text": ""
+      }
+    ],
+    "stem": "中欧双方有着广泛共同利益，合作大于竞争，共识多于分歧。",
+    "type": "judge",
+    "type_text": "30.判断题\n      (3分)"
+  }
+]
